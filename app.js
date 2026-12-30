@@ -21,9 +21,8 @@ function ring(p,c,size=46){const r=size/2-5,L=2*Math.PI*r;return`<svg class="rin
 
 /* ---------- HOME ---------- */
 function renderHome(){paintCountdown();
- const wd=EXAM_AT.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#examWhen').textContent=wd;$('#examMonth').textContent=EXAM_AT.toLocaleDateString('en-GB',{month:'long'});const cdd=countdown();$('#examHand').textContent=cdd.done?'Exam day — you’ve got this!':cdd.d<=1?'Tomorrow!! Last review →':`${cdd.d} days to go — one chapter a day!`;
+ const wd=EXAM_AT.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#examWhen').textContent=wd;$('#examMonth').textContent=EXAM_AT.toLocaleDateString('en-GB',{month:'long'});
  $('#chGrid').innerHTML=CH.map((c,i)=>{const p=chProg(c.id);return`<a class="chcard" href="#ch-${c.n}" style="--c:${c.color};animation-delay:${i*50}ms"><div class="chtop"><span class="chn">${c.n}</span>${ring(p.n/3,c.color)}</div><h3>${esc(c.title)}</h3><p>${esc(c.blurb)}</p><div class="chsteps"><span class="${p.v?'on':''}">▶ Video</span><span class="${p.s?'on':''}">Summary</span><span class="${p.q?'on':''}">Quiz ${PR.quiz[c.id]!=null?PR.quiz[c.id]+'%':''}</span></div></a>`}).join('');
- renderPlan();
  const next=CH.find(c=>chProg(c.id).n<3)||CH[0];$('#goNext').href='#ch-'+next.n;$('#goNext').innerHTML=`${ICO.play} Continue: Chapter ${next.n} · ${esc(next.short)}`;
  const tot=CH.reduce((a,c)=>a+chProg(c.id).n,0);$('#homeProg').style.setProperty('--p',tot/(CH.length*3)*100+'%');$('#homeProgTxt').textContent=`${tot} of ${CH.length*3} chapter steps done`;
  const done=ALLM.reduce((a,M)=>a+M.steps.filter(s=>Object.keys(stepState(s.key)).length).length,0),all=ALLM.reduce((a,M)=>a+M.steps.length,0);$('#labProgTxt').textContent=`${done} of ${all} lab commands practised`;$('#labProg').style.setProperty('--p',done/all*100+'%');
